@@ -294,64 +294,64 @@ There are two types of `moveTo` functions. There is `moveTo` and `moveServosTo`.
 
 * Available `moveTo` functions:
 ```C++
-    void moveTo(uint16_t num, uint32_t startDelay, uint32_t moveTime, float pos)
-    void moveTo(uint16_t num, uint32_t moveTime, float pos)
-    void moveTo(uint16_t num, float pos)
-    void moveTo(uint16_t num, uint32_t startDelay, uint32_t moveTime, float startPos, float pos)
+    void moveTo(uint16_t num, uint32_t startDelay, uint32_t moveTime, float pos);
+    void moveTo(uint16_t num, uint32_t moveTime, float pos);
+    void moveTo(uint16_t num, float pos);
+    void moveTo(uint16_t num, uint32_t startDelay, uint32_t moveTime, float startPos, float pos);
 ```
 
 * Available `moveServosTo` functions:
 ```C++
-    void moveServosTo(uint32_t servoGroupMask, float pos)
-    void moveServosTo(uint32_t servoGroupMask, uint32_t moveTime, float pos)
-    void moveServosTo(uint32_t servoGroupMask, uint32_t startDelay, uint32_t moveTime, float pos)
-    void moveServosTo(uint32_t servoGroupMask, uint32_t startDelay, uint32_t moveTimeMin, uint32_t moveTimeMax, float pos)
-    void moveServoSetTo(uint32_t servoGroupMask, uint32_t servoSetMask, float onPos, float offPos, float (*onEasingMethod)(float) = NULL, float (*offEasingMethod)(float) = NULL)
-    void moveServoSetTo(uint32_t servoGroupMask, uint32_t servoSetMask, uint32_t moveTime, float onPos, float offPos, float (*onEasingMethod)(float) = NULL, float (*offEasingMethod)(float) = NULL)
-    void moveServoSetTo(uint32_t servoGroupMask, uint32_t servoSetMask, uint32_t startDelay, uint32_t moveTime, float onPos, float offPos, float (*onEasingMethod)(float) = NULL, float (*offEasingMethod)(float) = NULL)
-    void moveServoSetTo(uint32_t servoGroupMask, uint32_t servoSetMask, uint32_t startDelay, uint32_t moveTimeMin, uint32_t moveTimeMax, float onPos, float offPos, float (*onEasingMethod)(float) = NULL, float (*offEasingMethod)(float) = NULL)
+    void moveServosTo(uint32_t servoGroupMask, float pos);
+    void moveServosTo(uint32_t servoGroupMask, uint32_t moveTime, float pos);
+    void moveServosTo(uint32_t servoGroupMask, uint32_t startDelay, uint32_t moveTime, float pos);
+    void moveServosTo(uint32_t servoGroupMask, uint32_t startDelay, uint32_t moveTimeMin, uint32_t moveTimeMax, float pos);
+    void moveServoSetTo(uint32_t servoGroupMask, uint32_t servoSetMask, float onPos, float offPos, float (*onEasingMethod)(float) = NULL, float (*offEasingMethod)(float) = NULL);
+    void moveServoSetTo(uint32_t servoGroupMask, uint32_t servoSetMask, uint32_t moveTime, float onPos, float offPos, float (*onEasingMethod)(float) = NULL, float (*offEasingMethod)(float) = NULL);
+    void moveServoSetTo(uint32_t servoGroupMask, uint32_t servoSetMask, uint32_t startDelay, uint32_t moveTime, float onPos, float offPos, float (*onEasingMethod)(float) = NULL, float (*offEasingMethod)(float) = NULL);
+    void moveServoSetTo(uint32_t servoGroupMask, uint32_t servoSetMask, uint32_t startDelay, uint32_t moveTimeMin, uint32_t moveTimeMax, float onPos, float offPos, float (*onEasingMethod)(float) = NULL, float (*offEasingMethod)(float) = NULL);
 ```
 
 The pulse value functions `moveToPulse`/`moveServosToPulse` accept pulse values instead.
 
 * Available `moveToPulse` functions:
 ```C++
-    void moveToPulse(uint16_t num, uint32_t startDelay, uint32_t moveTime, uint16_t pos)
-    void moveToPulse(uint16_t num, uint32_t moveTime, uint16_t pos)
-    void moveToPulse(uint16_t num, uint16_t pos)
-    void moveToPulse(uint16_t num, uint32_t startDelay, uint32_t moveTime, uint16_t startPos, uint16_t pos)
+    void moveToPulse(uint16_t num, uint32_t startDelay, uint32_t moveTime, uint16_t pos);
+    void moveToPulse(uint16_t num, uint32_t moveTime, uint16_t pos);
+    void moveToPulse(uint16_t num, uint16_t pos);
+    void moveToPulse(uint16_t num, uint32_t startDelay, uint32_t moveTime, uint16_t startPos, uint16_t pos);
 ```
 
 * Available `moveByPulse` functions:
 ```C++
-    void moveByPulse(uint16_t num, uint32_t moveTime, int16_t pos)
-    void moveByPulse(uint16_t num, int16_t pos)
-    void moveByPulse(uint16_t num, uint32_t startDelay, uint32_t moveTime, int16_t pos)
+    void moveByPulse(uint16_t num, uint32_t moveTime, int16_t pos);
+    void moveByPulse(uint16_t num, int16_t pos);
+    void moveByPulse(uint16_t num, uint32_t startDelay, uint32_t moveTime, int16_t pos);
 ```
 
 * Available `moveServosToPulse` functions:
 ```C++
-    void moveServosToPulse(uint32_t servoGroupMask, uint16_t pos)
-    void moveServosToPulse(uint32_t servoGroupMask, uint32_t moveTime, uint16_t pos)
-    void moveServosToPulse(uint32_t servoGroupMask, uint32_t startDelay, uint32_t moveTime, uint16_t pos)
-    void moveServosToPulse(uint32_t servoGroupMask, uint32_t startDelay, uint32_t moveTimeMin, uint32_t moveTimeMax, int16_t pos)
+    void moveServosToPulse(uint32_t servoGroupMask, uint16_t pos);
+    void moveServosToPulse(uint32_t servoGroupMask, uint32_t moveTime, uint16_t pos);
+    void moveServosToPulse(uint32_t servoGroupMask, uint32_t startDelay, uint32_t moveTime, uint16_t pos);
+    void moveServosToPulse(uint32_t servoGroupMask, uint32_t startDelay, uint32_t moveTimeMin, uint32_t moveTimeMax, int16_t pos);
 ```
 
 * Available `moveServosByPulse` functions:
 ```C++
-    void moveServosByPulse(uint32_t servoGroupMask, uint32_t moveTime, uint16_t pos)
-    void moveServosByPulse(uint32_t servoGroupMask, uint32_t startDelay, uint32_t moveTime, int16_t pos)
-    void moveServosByPulse(uint32_t servoGroupMask, uint32_t startDelay, uint32_t moveTimeMin, uint32_t moveTimeMax, int16_t pos)
+    void moveServosByPulse(uint32_t servoGroupMask, uint32_t moveTime, uint16_t pos);
+    void moveServosByPulse(uint32_t servoGroupMask, uint32_t startDelay, uint32_t moveTime, int16_t pos);
+    void moveServosByPulse(uint32_t servoGroupMask, uint32_t startDelay, uint32_t moveTimeMin, uint32_t moveTimeMax, int16_t pos);
 ```
 
 Finally you can move servos using servo sets:
 
 * Available `moveServoSetToPulse` functions:
 ```C++
-    void moveServoSetToPulse(uint32_t servoGroupMask, uint32_t servoSetMask, uint16_t onPos, uint16_t offPos)
-    void moveServoSetToPulse(uint32_t servoGroupMask, uint32_t servoSetMask, uint32_t moveTime, uint16_t onPos, uint16_t offPos)
-    void moveServoSetToPulse(uint32_t servoGroupMask, uint32_t servoSetMask, uint32_t startDelay, uint32_t moveTime, uint16_t onPos, uint16_t offPos)
-    void moveServoSetToPulse(uint32_t servoGroupMask, uint32_t servoSetMask, uint32_t startDelay, uint32_t moveTimeMin, uint32_t moveTimeMax, int16_t onPos, int16_t offPos)
+    void moveServoSetToPulse(uint32_t servoGroupMask, uint32_t servoSetMask, uint16_t onPos, uint16_t offPos);
+    void moveServoSetToPulse(uint32_t servoGroupMask, uint32_t servoSetMask, uint32_t moveTime, uint16_t onPos, uint16_t offPos);
+    void moveServoSetToPulse(uint32_t servoGroupMask, uint32_t servoSetMask, uint32_t startDelay, uint32_t moveTime, uint16_t onPos, uint16_t offPos);
+    void moveServoSetToPulse(uint32_t servoGroupMask, uint32_t servoSetMask, uint32_t startDelay, uint32_t moveTimeMin, uint32_t moveTimeMax, int16_t onPos, int16_t offPos);
 ```
 
 * Available `moveServoSetByPulse` functions:
