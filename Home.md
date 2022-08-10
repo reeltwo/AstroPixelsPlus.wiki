@@ -290,7 +290,7 @@ For a interactive example of how easing methods work you can visit [Easing Funct
 
 Servo dispatch is available either as direct dispatch or over I2C to a PCA9685 Servo Controller. If you only have a small number of servos you can using `ServoDispatchDirect` to control the servo directly using a `GPIO` pin per servo. Four servos is probably a good limit. For more servos the recommendation is to use an exteral [PCA9685 Servo Controller](https://www.adafruit.com/product/815). Each PCA9685 can handle up to 16 servos and you can daisy chain them to handle up to 992 servos.
 
-There are two types of `moveTo` functions. There is `moveTo` and `moveServosTo`. The first one (`moveTo`) is for moving individual servos by number. The second (`moveServosTo`) is for moving groups of servos. The moveTo/moveServosTo accept a floating point value in the range of 0 (closed) to 1 (open). This value is a percentage of each servos min/max range.
+There are three types of `moveTo` functions. The first one (`moveTo`) is for moving individual servos by number. The second (`moveServosTo`) is for moving groups of servos. The third type (`moveServoSetTo`) is used for servo sequencing and specifies a set mask if the servo should be in the on or off position. The moveTo/moveServosTo/moveServoSetTo accept a floating point value in the range of 0 (closed) to 1 (open). This value is a percentage of each servos min/max range.
 
 * Available `moveTo` functions:
 ```C++
@@ -306,6 +306,10 @@ There are two types of `moveTo` functions. There is `moveTo` and `moveServosTo`.
     void moveServosTo(uint32_t servoGroupMask, uint32_t moveTime, float pos);
     void moveServosTo(uint32_t servoGroupMask, uint32_t startDelay, uint32_t moveTime, float pos);
     void moveServosTo(uint32_t servoGroupMask, uint32_t startDelay, uint32_t moveTimeMin, uint32_t moveTimeMax, float pos);
+```
+
+* Available `moveServoSetTo` functions:
+```C++
     void moveServoSetTo(uint32_t servoGroupMask, uint32_t servoSetMask, float onPos, float offPos, float (*onEasingMethod)(float) = NULL, float (*offEasingMethod)(float) = NULL);
     void moveServoSetTo(uint32_t servoGroupMask, uint32_t servoSetMask, uint32_t moveTime, float onPos, float offPos, float (*onEasingMethod)(float) = NULL, float (*offEasingMethod)(float) = NULL);
     void moveServoSetTo(uint32_t servoGroupMask, uint32_t servoSetMask, uint32_t startDelay, uint32_t moveTime, float onPos, float offPos, float (*onEasingMethod)(float) = NULL, float (*offEasingMethod)(float) = NULL);
@@ -343,8 +347,6 @@ The pulse value functions `moveToPulse`/`moveServosToPulse` accept pulse values 
     void moveServosByPulse(uint32_t servoGroupMask, uint32_t startDelay, uint32_t moveTime, int16_t pos);
     void moveServosByPulse(uint32_t servoGroupMask, uint32_t startDelay, uint32_t moveTimeMin, uint32_t moveTimeMax, int16_t pos);
 ```
-
-Finally you can move servos using servo sets:
 
 * Available `moveServoSetToPulse` functions:
 ```C++
