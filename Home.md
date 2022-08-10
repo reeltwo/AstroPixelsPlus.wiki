@@ -252,14 +252,37 @@ SMQMESSAGE(MARC, {
 
 List of available easing methods:
 
-* Linear
-* Quadratic
-* Cubic
-* Quartic
-* Circular
-* Back
-* Elastic
-* Bounce
-* User defined
+* `Easing::LinearInterpolation`
+* `Easing::QuadraticEaseIn`
+* `Easing::QuadraticEaseOut`
+* `Easing::QuadraticEaseInOut`
+* `Easing::CubicEaseIn`
+* `Easing::CubicEaseOut`
+* `Easing::CubicEaseInOut`
+* `Easing::QuarticEaseIn`
+* `Easing::QuarticEaseOut`
+* `Easing::QuarticEaseInOut`
+* `Easing::QuinticEaseIn`
+* `Easing::QuinticEaseOut`
+* `Easing::QuinticEaseInOut`
+* `Easing::SineEaseIn`
+* `Easing::SineEaseOut`
+* `Easing::SineEaseInOut`
+* `Easing::CircularEaseIn`
+* `Easing::CircularEaseOut`
+* `Easing::CircularEaseInOut`
+* `Easing::ExponentialEaseIn`
+* `Easing::ExponentialEaseOut`
+* `Easing::ExponentialEaseInOut`
+* `Easing::ElasticEaseIn`
+* `Easing::ElasticEaseOut`
+* `Easing::ElasticEaseInOut`
+* `Easing::BackEaseIn`
+* `Easing::BackEaseOut`
+* `Easing::BackEaseInOut`
+* `Easing::BounceEaseIn`
+* `Easing::BounceEaseOut`
+* `Easing::BounceEaseInOut`
+
 
 For a interactive example of how easing methods work you can visit [Easing Functions](https://easings.net)
