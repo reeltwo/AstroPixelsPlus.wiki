@@ -100,3 +100,91 @@ MARCDUINO_ANIMATION(ShortSequence, :SE06)
     DO_END()
 }
 ```
+
+## Servo Groups
+
+Servos can be controlled individually or as a group. A servo group is defined as a bitmask. This is the default group definition:
+
+```C++
+#define SMALL_PANEL         0x0001
+#define MEDIUM_PANEL        0x0002
+#define BIG_PANEL           0x0004
+#define PIE_PANEL           0x0008
+#define TOP_PIE_PANEL       0x0010
+#define MINI_PANEL          0x0020
+
+#define HOLO_HSERVO         0x1000
+#define HOLO_VSERVO         0x2000
+
+#define DOME_PANELS_MASK        (SMALL_PANEL|MEDIUM_PANEL|BIG_PANEL)
+#define PIE_PANELS_MASK         (PIE_PANEL)
+#define ALL_DOME_PANELS_MASK    (MINI_PANEL|DOME_PANELS_MASK|PIE_PANELS_MASK|TOP_PIE_PANEL)
+#define DOME_DANCE_PANELS_MASK  (DOME_PANELS_MASK|PIE_PANELS_MASK)
+#define HOLO_SERVOS_MASK        (HOLO_HSERVO|HOLO_VSERVO)
+
+#define PANEL_GROUP_1      (1L<<14)
+#define PANEL_GROUP_2      (1L<<15)
+#define PANEL_GROUP_3      (1L<<16)
+#define PANEL_GROUP_4      (1L<<17)
+#define PANEL_GROUP_5      (1L<<18)
+#define PANEL_GROUP_6      (1L<<19)
+#define PANEL_GROUP_7      (1L<<20)
+#define PANEL_GROUP_8      (1L<<21)
+#define PANEL_GROUP_9      (1L<<22)
+#define PANEL_GROUP_10     (1L<<23)
+```
+
+When the servos are defined either pro grammatically or through the web interface you specify which groups it belongs to. A servo can belong to more than one group. For example:
+
+```C++
+const ServoSettings servoSettings[] = {
+    { 1,  1550, 900, PANEL_GROUP_4|SMALL_PANEL },   /* 0: door 4 */
+    { 2,  2200, 1400, PANEL_GROUP_3|SMALL_PANEL },  /* 1: door 3 */
+    ...
+```
+
+Here servo #0 belongs to PANEL_GROUP_4 and SMALL_PANEL, and servo #1 belongs to PANEL_GROUP_3 and SMALL_PANEL. A group servo action using SMALL_PANEL will match both servos.
+
+## Servo Sequencer
+
+Servo sequencer has a series of predefined sequences in addition to the ones you define.
+
+* `SeqPanelAllOpen` - open all panels
+* `SeqPanelAllClose` - close all panels
+* `SeqPanelAllOpenClose` - open and close all panels
+* `SeqPanelAllOpenCloseLong` - open and close all panels (long pause)
+* `SeqPanelAllFlutter` - flutter all panels
+* `SeqPanelAllOpenCloseRepeat` - open and close all panels (repeat 5 times)
+* `SeqPanelWave` - wave all panels
+* `SeqPanelWaveFast` - wave all panels quickly
+* `SeqPanelOpenCloseWave` - open close wave
+* `SeqPanelMarchingAnts` - alternating open/close panels (repeating)
+* `SeqPanelAlternate` - alternating open/close panels (once)
+* `SeqPanelDance` - dance sequence
+* `SeqPanelLongDisco` - long dance sequence
+
+New sequences can be defined:
+
+```C++
+static const ServoSequence SeqNewSequence =
+{
+    // Alternating pattern of on/off
+    { 20,   B00000000, B00000000, B00000000, B00000000 },
+    { 50,   B10101010, B10101010, B10101010, B10101010 },
+    { 50,   B01010101, B01010101, B01010101, B01010101 },
+    { 100,  B00000000, B00000000, B00000000, B00000000 },
+};
+
+The first number in each entry is the duration in centiseconds (1/100th of a second). The following four binary numbers are bits representing the servo number in the matched group for the sequence.
+```
+
+## Playing Servo Sequences
+
+There are five player functions available:
+
+* Play sequence as-is:
+```C++
+// Perform a fast wave of all dome panels
+SEQUENCE_PLAY_ONCE(servoSequencer, SeqPanelWaveFast, ALL_DOME_PANELS_MASK);
+```
+
