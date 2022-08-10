@@ -284,5 +284,12 @@ List of available easing methods:
 * `Easing::BounceEaseOut`
 * `Easing::BounceEaseInOut`
 
-
 For a interactive example of how easing methods work you can visit [Easing Functions](https://easings.net)
+
+## Servo Dispatch
+
+Servo dispatch is available either as direct dispatch or over I2C to a PCA9685 Servo Controller. If you only have a small number of servos you can using `ServoDispatchDirect` to control the servo directly using a `GPIO` pin per servo. Four servos is probably a good limit. For more servos the recommendation is to use an exteral [PCA9685 Servo Controller](https://www.adafruit.com/product/815). Each PCA9685 can handle up to 16 servos and you can daisy chain them to handle up to 992 servos.
+
+There are two types of `moveTo` functions. There is `moveTo` and `moveServosTo`. The first one (`moveTo`) is for moving individual servos by number. The second (`moveServosTo`) is for moving groups of servos. The moveTo/moveServosTo accept a floating point value in the range of 0 (closed) to 1 (open). This value is a percentage of each servos min/max range.
+
+The pulse value functions `moveToPulse`/`moveServosToPulse` accept pulse values instead.
