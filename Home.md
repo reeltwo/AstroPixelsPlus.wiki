@@ -222,3 +222,26 @@ SEQUENCE_PLAY_RANDOM_STEP(servoSequencer, SeqPanelWaveFast, ALL_DOME_PANELS_MASK
 SEQUENCE_PLAY_ONCE_VARSPEED_EASING(servoSequencer, SeqPanelWaveFast, ALL_DOME_PANELS_MASK, 1000, 2000, Easing::SineEaseOut, Easing::BounceEaseIn);
 ```
 
+## Sending SMQ (ESPNOW) Messages
+
+For example Marcduino::send() calls:
+```C++
+static void send(const char* cmd)
+{
+    if (SMQ::sendTopic("MARC"))
+    {
+        SMQ::send_string("cmd", cmd);
+        SMQ::send_end();
+    }
+}
+```
+This will send the message topic `MARC` to any device that has registered an interested in receiving `MARC` topics. Each topic can have multiple named parameters.
+
+## Receiving SMQ (ESPNOW) Messages
+
+Simple `MARC` topic handler for SMQ could look like this:
+
+SMQMESSAGE(MARC, {
+    String cmd = msg.getString("cmd");
+    Serial.println("MARC: "+cmd);
+})
