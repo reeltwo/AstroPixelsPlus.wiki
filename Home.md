@@ -217,7 +217,7 @@ SEQUENCE_PLAY_RANDOM_STEP(servoSequencer, SeqPanelWaveFast, ALL_DOME_PANELS_MASK
 ```C++
 //SEQUENCE_PLAY_ONCE_VARSPEED_EASING(sequencer, sequence, groupMask, \
 //                                    minspeed, maxspeed, onEasing, offEasing)
-// Perform a fast wave of all dome panels with SineEaseOut when opening and BounceEaseIn when closing panels 
+// Fast wave of all dome panels (SineEaseOut when opening and BounceEaseIn when closing)
 SEQUENCE_PLAY_ONCE_VARSPEED_EASING(servoSequencer, SeqPanelWaveFast, \
         ALL_DOME_PANELS_MASK, 1000, 2000, Easing::SineEaseOut, Easing::BounceEaseIn);
 ```
