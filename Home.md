@@ -247,3 +247,19 @@ SMQMESSAGE(MARC, {
     Serial.println("MARC: "+cmd);
 })
 ```
+
+## Servo Easing Methods
+
+List of available easing methods:
+
+* Linear
+* Quadratic
+* Cubic
+* Quartic
+* Circular
+* Back
+* Elastic
+* Bounce
+* User defined
+
+For a interactive example of how easing methods work you can visit [Easing Functions](https://easings.net)
