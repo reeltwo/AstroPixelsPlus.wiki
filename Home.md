@@ -13,6 +13,6 @@ MARCDUINO_ACTION(FrontHoloOn, *ON01, ({
 }))
 ```
 
-* ** FrontHoloOn ** function name
-* ** *ON01 ** JawaLite/Marcduino action string (or prefix)
+* `FrontHoloOn` function name
+* `*ON01` JawaLite/Marcduino action string (or prefix)
 
