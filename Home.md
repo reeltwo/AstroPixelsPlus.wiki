@@ -134,7 +134,8 @@ Servos can be controlled individually or as a group. A servo group is defined as
 #define PANEL_GROUP_10     (1L<<23)
 ```
 
-When the servos are defined either pro grammatically or through the web interface you specify which groups it belongs to. A servo can belong to more than one group. For example:
+When the servos are defined either pro grammatically or through the web interface you specify
+which groups it belongs to. A servo can belong to more than one group. For example:
 
 ```C++
 const ServoSettings servoSettings[] = {
