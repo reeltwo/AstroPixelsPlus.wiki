@@ -241,7 +241,9 @@ This will send the message topic `MARC` to any device that has registered an int
 
 Simple `MARC` topic handler for SMQ could look like this:
 
+```C++
 SMQMESSAGE(MARC, {
     String cmd = msg.getString("cmd");
     Serial.println("MARC: "+cmd);
 })
+```
