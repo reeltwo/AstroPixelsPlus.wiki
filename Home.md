@@ -176,7 +176,8 @@ static const ServoSequence SeqNewSequence =
     { 100,  B00000000, B00000000, B00000000, B00000000 },
 };
 
-The first number in each entry is the duration in centiseconds (1/100th of a second). The following four binary numbers are bits representing the servo number in the matched group for the sequence.
+The first number in each entry is the duration in centiseconds (1/100th of a second).
+The following four binary numbers are bits representing the servo number in the matched group for the sequence.
 ```
 
 ## Playing Servo Sequences
