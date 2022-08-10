@@ -177,7 +177,8 @@ static const ServoSequence SeqNewSequence =
 };
 
 The first number in each entry is the duration in centiseconds (1/100th of a second).
-The following four binary numbers are bits representing the servo number in the matched group for the sequence.
+The following four binary numbers are bits representing the servo number in the matched
+group for the sequence.
 ```
 
 ## Playing Servo Sequences
@@ -186,42 +187,39 @@ There are five player functions available:
 
 * Play sequence as-is:
 ```C++
-//#define SEQUENCE_PLAY_ONCE(sequencer, sequence, groupMask) \
-//    (sequencer).play(sequence, SizeOfArray(sequence), groupMask)
+//SEQUENCE_PLAY_ONCE(sequencer, sequence, groupMask)
 // Perform a fast wave of all dome panels
 SEQUENCE_PLAY_ONCE(servoSequencer, SeqPanelWaveFast, ALL_DOME_PANELS_MASK);
 ```
 
 * Play sequence at different speed:
 ```C++
-//#define SEQUENCE_PLAY_ONCE_SPEED(sequencer, sequence, groupMask, speed) \
-//    (sequencer).play(sequence, SizeOfArray(sequence), groupMask, speed)
+//SEQUENCE_PLAY_ONCE_SPEED(sequencer, sequence, groupMask, speed)
 // Perform a fast wave of all dome panels (longer pause in between)
 SEQUENCE_PLAY_ONCE_SPEED(servoSequencer, SeqPanelWaveFast, ALL_DOME_PANELS_MASK, 1000);
 ```
 
 * Play sequence at variable (random) speed:
 ```C++
-//#define SEQUENCE_PLAY_ONCE_VARSPEED(sequencer, sequence, groupMask, minspeed, maxspeed) \
-//    (sequencer).playVariableSpeed(sequence, SizeOfArray(sequence), groupMask, minspeed, maxspeed)
+//SEQUENCE_PLAY_ONCE_VARSPEED(sequencer, sequence, groupMask, minspeed, maxspeed)
 // Perform a fast wave of all dome panels (variable pause in between)
 SEQUENCE_PLAY_ONCE_SPEED(servoSequencer, SeqPanelWaveFast, ALL_DOME_PANELS_MASK, 500, 2000);
 ```
 
 * Play sequence at random step:
 ```C++
-//#define SEQUENCE_PLAY_RANDOM_STEP(sequencer, sequence, groupMask)
-//    (sequencer).play(&sequence[random(SizeOfArray(sequence))], 1, groupMask)
+//SEQUENCE_PLAY_RANDOM_STEP(sequencer, sequence, groupMask)
 // Perform a fast wave of all dome panels (starting at random step)
 SEQUENCE_PLAY_RANDOM_STEP(servoSequencer, SeqPanelWaveFast, ALL_DOME_PANELS_MASK);
 ```
 
 * Play sequence at random step:
 ```C++
-//#define SEQUENCE_PLAY_ONCE_VARSPEED_EASING(sequencer, sequence, groupMask, minspeed, maxspeed, onEasing, offEasing)
-//  (sequencer).playVariableSpeed(sequence, SizeOfArray(sequence), groupMask, minspeed, maxspeed, 0.0, 1.0, onEasing, offEasing)
+//SEQUENCE_PLAY_ONCE_VARSPEED_EASING(sequencer, sequence, groupMask, \
+//                                    minspeed, maxspeed, onEasing, offEasing)
 // Perform a fast wave of all dome panels with SineEaseOut when opening and BounceEaseIn when closing panels 
-SEQUENCE_PLAY_ONCE_VARSPEED_EASING(servoSequencer, SeqPanelWaveFast, ALL_DOME_PANELS_MASK, 1000, 2000, Easing::SineEaseOut, Easing::BounceEaseIn);
+SEQUENCE_PLAY_ONCE_VARSPEED_EASING(servoSequencer, SeqPanelWaveFast, \
+        ALL_DOME_PANELS_MASK, 1000, 2000, Easing::SineEaseOut, Easing::BounceEaseIn);
 ```
 
 ## Sending SMQ (ESPNOW) Messages
