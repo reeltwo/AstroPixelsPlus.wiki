@@ -4,7 +4,7 @@ AstroPixelsPlus is an alternative firmware implementation for the [AstroPixels](
 
 ## Defining JawaLite actions
 
-You define new JavaLite (Marcduino) actions by creating blocks such as this one:
+You define new JawaLite (Marcduino) actions by creating blocks such as this one:
 
 ```C++
 MARCDUINO_ACTION(FrontHoloOn, *ON01, ({
