@@ -2,6 +2,8 @@
 
 AstroPixelsPlus is an alternative firmware implementation for the [AstroPixels](https://shop.we-make-things.co.uk/index.php?route=product/product&product_id=56) PCBs.
 
+![Wiring Diagram](https://raw.githubusercontent.com/reeltwo/AstroPixelsPlus/main/Wiring-Diagram.pdf)
+
 ## Defining JawaLite actions
 
 You define new JawaLite (Marcduino) actions by creating blocks such as this one:
