@@ -2,7 +2,7 @@
 
 AstroPixelsPlus is an alternative firmware implementation for the [AstroPixels](https://shop.we-make-things.co.uk/index.php?route=product/product&product_id=56) PCBs.
 
-![Wiring Diagram](https://raw.githubusercontent.com/reeltwo/AstroPixelsPlus/main/Wiring-Diagram.pdf)
+![Wiring Diagram](https://raw.githubusercontent.com/reeltwo/AstroPixelsPlus/main/Wiring-Diagram.png)
 
 ## Defining JawaLite actions
 
